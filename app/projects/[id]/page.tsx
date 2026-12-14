@@ -470,12 +470,12 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     title: `${project.title} - Case Study | Muhammad Umer Farooq`,
     description: project.overview.slice(0, 160),
     alternates: {
-      canonical: `https://kiddieaura.com/projects/${project.slug}`,
+      canonical: `https://byumerfarooq.com/projects/${project.slug}`,
     },
     openGraph: {
       title: `${project.title} - Case Study | Muhammad Umer Farooq`,
       description: project.overview.slice(0, 160),
-      url: `https://kiddieaura.com/projects/${project.slug}`,
+      url: `https://byumerfarooq.com/projects/${project.slug}`,
       type: "article",
     },
   };

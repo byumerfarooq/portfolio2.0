@@ -35,12 +35,12 @@ export async function generateMetadata({
     description: service.metaDescription,
     keywords: service.targetKeywords,
     alternates: {
-      canonical: `https://kiddieaura.com/services/${service.slug}`,
+      canonical: `https://byumerfarooq.com/services/${service.slug}`,
     },
     openGraph: {
       title: `${service.title} | Muhammad Umer Farooq`,
       description: service.metaDescription,
-      url: `https://kiddieaura.com/services/${service.slug}`,
+      url: `https://byumerfarooq.com/services/${service.slug}`,
       type: "website",
     },
   };
@@ -66,7 +66,7 @@ export default async function ServiceDetailPage({
     provider: {
       "@type": "Person",
       name: "Muhammad Umer Farooq",
-      url: "https://kiddieaura.com",
+      url: "https://byumerfarooq.com",
       jobTitle: "GoHighLevel & n8n Automation Expert",
     },
     serviceType: service.shortTitle,

@@ -35,12 +35,12 @@ export async function generateMetadata({
     description: industry.metaDescription,
     keywords: industry.targetKeywords,
     alternates: {
-      canonical: `https://kiddieaura.com/industries/${industry.slug}`,
+      canonical: `https://byumerfarooq.com/industries/${industry.slug}`,
     },
     openGraph: {
       title: `${industry.headline} | Muhammad Umer Farooq`,
       description: industry.metaDescription,
-      url: `https://kiddieaura.com/industries/${industry.slug}`,
+      url: `https://byumerfarooq.com/industries/${industry.slug}`,
       type: "website",
     },
   };

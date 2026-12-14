@@ -9,7 +9,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://kiddieaura.com"),
+  metadataBase: new URL("https://byumerfarooq.com"),
   title: {
     default: "GoHighLevel & n8n Automation Expert | Muhammad Umer Farooq",
     template: "%s | Muhammad Umer Farooq",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     "agency CRM onboarding",
     "lead follow-up automation",
   ],
-  authors: [{ name: "Muhammad Umer Farooq", url: "https://kiddieaura.com" }],
+  authors: [{ name: "Muhammad Umer Farooq", url: "https://byumerfarooq.com" }],
   creator: "Muhammad Umer Farooq",
   publisher: "Muhammad Umer Farooq",
   robots: {
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://kiddieaura.com",
+    url: "https://byumerfarooq.com",
     siteName: "Muhammad Umer Farooq",
     title: "GoHighLevel & n8n Automation Expert | Muhammad Umer Farooq",
     description:
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     description: "Building GoHighLevel, n8n and AI automation systems that turn leads into booked clients.",
     images: ["/preview-img.png"],
   },
-  alternates: { canonical: "https://kiddieaura.com" },
+  alternates: { canonical: "https://byumerfarooq.com" },
 };
 
 import { Header } from "@/components/layout/header";
@@ -85,16 +85,18 @@ export default function RootLayout({
               "@graph": [
                 {
                   "@type": "Person",
-                  "@id": "https://kiddieaura.com/#person",
+                  "@id": "https://byumerfarooq.com/#person",
                   name: "Muhammad Umer Farooq",
-                  url: "https://kiddieaura.com",
+                  url: "https://byumerfarooq.com",
                   jobTitle: "GoHighLevel & n8n Automation Expert",
                   description:
                     "Specialist in GoHighLevel, n8n, CRM architecture, and AI lead qualification automation for service businesses.",
                   sameAs: [
                     "https://www.linkedin.com/in/umer-ai-agents/",
-                    "https://github.com/umerfarooq5349/",
-                    "https://www.instagram.com/muhammad.umer.faro.oq",
+                    "https://github.com/byumerfarooq",
+                    "https://www.instagram.com/byumerfarooq",
+                    "https://www.facebook.com/byumerfarooq",
+                    "https://www.youtube.com/@byumerfarooq",
                   ],
                   knowsAbout: [
                     "GoHighLevel",
@@ -107,11 +109,11 @@ export default function RootLayout({
                 },
                 {
                   "@type": "WebSite",
-                  "@id": "https://kiddieaura.com/#website",
-                  url: "https://kiddieaura.com",
+                  "@id": "https://byumerfarooq.com/#website",
+                  url: "https://byumerfarooq.com",
                   name: "Muhammad Umer Farooq | Automation & CRM Specialist",
                   publisher: {
-                    "@id": "https://kiddieaura.com/#person",
+                    "@id": "https://byumerfarooq.com/#person",
                   },
                 },
               ],

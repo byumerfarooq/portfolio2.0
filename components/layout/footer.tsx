@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { LinkedinLogo, InstagramLogo, WhatsappLogo, Envelope, MapPin, GithubLogo } from "@phosphor-icons/react";
+import { LinkedinLogo, InstagramLogo, FacebookLogo, YoutubeLogo, WhatsappLogo, Envelope, MapPin, GithubLogo } from "@phosphor-icons/react";
 import { LinkPreview } from "@/components/ui/link-preview";
 import { TextHoverEffect, FooterBackgroundGradient } from "@/components/ui/hover-footer";
 
@@ -38,8 +38,10 @@ export function Footer() {
   // All bottom icons (social + contact)
   const bottomIcons = [
     { icon: <LinkedinLogo size={28} weight="fill" />, label: "LinkedIn", href: "https://www.linkedin.com/in/umer-ai-agents/", previewImage: "/linkedin.png" },
-    { icon: <InstagramLogo size={28} weight="fill" />, label: "Instagram", href: "https://www.instagram.com/muhammad.umer.faro.oq", previewImage: "/instagram.png" },
-    { icon: <GithubLogo size={28} weight="fill" />, label: "GitHub", href: "https://github.com/umerfarooq5349/" },
+    { icon: <InstagramLogo size={28} weight="fill" />, label: "Instagram", href: "https://www.instagram.com/byumerfarooq", previewImage: "/instagram.png" },
+    { icon: <FacebookLogo size={28} weight="fill" />, label: "Facebook", href: "https://www.facebook.com/byumerfarooq", disablePreview: true },
+    { icon: <YoutubeLogo size={28} weight="fill" />, label: "YouTube", href: "https://www.youtube.com/@byumerfarooq", disablePreview: true },
+    { icon: <GithubLogo size={28} weight="fill" />, label: "GitHub", href: "https://github.com/byumerfarooq", disablePreview: true },
     { icon: <Envelope size={28} weight="fill" />, label: "Email", href: "mailto:mumerfarooq557@gmail.com", disablePreview: true },
     { icon: <WhatsappLogo size={28} weight="fill" />, label: "WhatsApp", href: "https://wa.me/923014044102" },
     { icon: <MapPin size={28} weight="fill" />, label: "Location", href: "https://maps.google.com/?q=Lahore,Pakistan", disablePreview: true }

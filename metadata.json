@@ -1,0 +1,6 @@
+{
+  "name": "Muhammad Umer Farooq Portfolio",
+  "description": "GoHighLevel, n8n, and AI automation portfolio by Muhammad Umer Farooq.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

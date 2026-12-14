@@ -12,6 +12,8 @@ import {
   WhatsappLogo,
   LinkedinLogo,
   InstagramLogo,
+  FacebookLogo,
+  YoutubeLogo,
   GithubLogo,
   Clock,
   ShieldCheck,
@@ -42,15 +44,30 @@ const contactLinks = [
   {
     icon: <GithubLogo size={20} weight="duotone" className="text-[var(--accent)]" />,
     label: "GitHub Repositories",
-    value: "umerfarooq5349",
-    href: "https://github.com/umerfarooq5349/",
+    value: "byumerfarooq",
+    href: "https://github.com/byumerfarooq",
+    disablePreview: true,
   },
   {
     icon: <InstagramLogo size={20} weight="duotone" className="text-[var(--accent)]" />,
     label: "Instagram",
-    value: "@muhammad.umer.faro.oq",
-    href: "https://www.instagram.com/muhammad.umer.faro.oq",
+    value: "@byumerfarooq",
+    href: "https://www.instagram.com/byumerfarooq",
     previewImage: "/instagram.png",
+  },
+  {
+    icon: <FacebookLogo size={20} weight="duotone" className="text-[var(--accent)]" />,
+    label: "Facebook",
+    value: "@byumerfarooq",
+    href: "https://www.facebook.com/byumerfarooq",
+    disablePreview: true,
+  },
+  {
+    icon: <YoutubeLogo size={20} weight="duotone" className="text-[var(--accent)]" />,
+    label: "YouTube",
+    value: "@byumerfarooq",
+    href: "https://www.youtube.com/@byumerfarooq",
+    disablePreview: true,
   },
 ];
 
@@ -62,8 +79,8 @@ export default function ContactPage() {
     website: "",
     currentTools: "",
     scope: "",
-    service: "",
     message: "",
+    honeypot: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -78,10 +95,26 @@ export default function ContactPage() {
     setError("");
     setIsSubmitting(true);
 
-    // Simulate reliable dispatch with client confirmation
-    await new Promise((resolve) => setTimeout(resolve, 850));
-    setIsSubmitting(false);
-    setIsSubmitted(true);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      const data = (await response.json().catch(() => ({}))) as { error?: string };
+
+      if (!response.ok) {
+        setError(data.error || "Unable to send your inquiry right now. Please try again or email directly.");
+        return;
+      }
+
+      setIsSubmitted(true);
+    } catch {
+      setError("Network error while sending your inquiry. Please check your connection and try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleReset = () => {
@@ -92,9 +125,10 @@ export default function ContactPage() {
       website: "",
       currentTools: "",
       scope: "",
-      service: "",
       message: "",
+      honeypot: "",
     });
+    setError("");
     setIsSubmitted(false);
   };
 
@@ -268,8 +302,21 @@ export default function ContactPage() {
                 </motion.div>
               ) : (
                 <form key="form" className="space-y-4.5" onSubmit={handleSubmit}>
+                  {/* Honeypot field for spam protection */}
+                  <div className="hidden" aria-hidden="true">
+                    <label htmlFor="contact-website-hp">Leave this field empty</label>
+                    <input
+                      id="contact-website-hp"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={formData.honeypot}
+                      onChange={(e) => setFormData({ ...formData, honeypot: e.target.value })}
+                    />
+                  </div>
+
                   {error && (
-                    <div className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-sans">
+                    <div role="alert" className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-sans">
                       {error}
                     </div>
                   )}

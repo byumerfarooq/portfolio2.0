@@ -18,6 +18,8 @@ import {
   LinkedinLogo,
   GithubLogo,
   InstagramLogo,
+  FacebookLogo,
+  YoutubeLogo,
 } from "@phosphor-icons/react/dist/ssr";
 import { LiquidGlassButton } from "@/components/lightswind/liquid-glass-button";
 import { MagneticButton } from "@/components/lightswind/magnetic-button";
@@ -27,7 +29,7 @@ export const metadata: Metadata = {
   description:
     "Learn about Muhammad Umer Farooq, a GoHighLevel & n8n automation specialist who builds production-grade CRM pipelines, speed-to-lead systems, and AI workflows.",
   alternates: {
-    canonical: "https://kiddieaura.com/about",
+    canonical: "https://byumerfarooq.com/about",
   },
 };
 
@@ -36,12 +38,14 @@ export default function AboutPage() {
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Muhammad Umer Farooq",
-    url: "https://kiddieaura.com/about",
+    url: "https://byumerfarooq.com/about",
     jobTitle: "GoHighLevel & n8n Automation Expert",
     sameAs: [
       "https://www.linkedin.com/in/umer-ai-agents/",
-      "https://github.com/umerfarooq5349/",
-      "https://www.instagram.com/muhammad.umer.faro.oq",
+      "https://github.com/byumerfarooq",
+      "https://www.instagram.com/byumerfarooq",
+      "https://www.facebook.com/byumerfarooq",
+      "https://www.youtube.com/@byumerfarooq",
     ],
     knowsAbout: [
       "GoHighLevel",
@@ -270,7 +274,7 @@ export default function AboutPage() {
                   <span>LinkedIn</span>
                 </a>
                 <a
-                  href="https://github.com/umerfarooq5349/"
+                  href="https://github.com/byumerfarooq"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--surface)] border border-[var(--border-subtle)] text-xs text-white hover:border-[var(--accent)] transition-colors"
@@ -279,13 +283,31 @@ export default function AboutPage() {
                   <span>GitHub</span>
                 </a>
                 <a
-                  href="https://www.instagram.com/muhammad.umer.faro.oq"
+                  href="https://www.instagram.com/byumerfarooq"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--surface)] border border-[var(--border-subtle)] text-xs text-white hover:border-[var(--accent)] transition-colors"
                 >
                   <InstagramLogo size={16} weight="fill" className="text-[#E4405F]" />
                   <span>Instagram</span>
+                </a>
+                <a
+                  href="https://www.facebook.com/byumerfarooq"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--surface)] border border-[var(--border-subtle)] text-xs text-white hover:border-[var(--accent)] transition-colors"
+                >
+                  <FacebookLogo size={16} weight="fill" className="text-[#1877F2]" />
+                  <span>Facebook</span>
+                </a>
+                <a
+                  href="https://www.youtube.com/@byumerfarooq"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--surface)] border border-[var(--border-subtle)] text-xs text-white hover:border-[var(--accent)] transition-colors"
+                >
+                  <YoutubeLogo size={16} weight="fill" className="text-[#FF0000]" />
+                  <span>YouTube</span>
                 </a>
               </div>
             </div>

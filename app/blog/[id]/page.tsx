@@ -171,12 +171,12 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     title: `${post.title} | Muhammad Umer Farooq`,
     description: post.overview.slice(0, 160),
     alternates: {
-      canonical: `https://kiddieaura.com/blog/${post.slug}`,
+      canonical: `https://byumerfarooq.com/blog/${post.slug}`,
     },
     openGraph: {
       title: `${post.title} | Muhammad Umer Farooq`,
       description: post.overview,
-      url: `https://kiddieaura.com/blog/${post.slug}`,
+      url: `https://byumerfarooq.com/blog/${post.slug}`,
       type: "article",
     },
   };
@@ -206,17 +206,17 @@ export default async function BlogPostDetail({ params }: { params: Promise<{ id:
     author: {
       "@type": "Person",
       name: "Muhammad Umer Farooq",
-      url: "https://kiddieaura.com/about",
+      url: "https://byumerfarooq.com/about",
       jobTitle: "GoHighLevel & n8n Automation Expert",
     },
     publisher: {
       "@type": "Person",
       name: "Muhammad Umer Farooq",
-      url: "https://kiddieaura.com",
+      url: "https://byumerfarooq.com",
     },
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `https://kiddieaura.com/blog/${post.slug}`,
+      "@id": `https://byumerfarooq.com/blog/${post.slug}`,
     },
   };
 

@@ -21,13 +21,13 @@ export const metadata: Metadata = {
   description:
     "Explore tailored CRM and AI automation architectures engineered for real estate, healthcare clinics, marketing agencies, education, and e-commerce.",
   alternates: {
-    canonical: "https://kiddieaura.com/industries",
+    canonical: "https://byumerfarooq.com/industries",
   },
   openGraph: {
     title: "Industries Served | CRM & Automation Systems | Muhammad Umer Farooq",
     description:
       "Operational automation architectures tailored to your sector: GoHighLevel CRM, n8n webhook networks, and AI speed-to-lead loops.",
-    url: "https://kiddieaura.com/industries",
+    url: "https://byumerfarooq.com/industries",
     type: "website",
   },
 };
@@ -49,11 +49,11 @@ export default function IndustriesIndexPage() {
     name: "Industries Served by Muhammad Umer Farooq",
     description:
       "CRM and automation architectures engineered for real estate, healthcare, agencies, education, and e-commerce.",
-    url: "https://kiddieaura.com/industries",
+    url: "https://byumerfarooq.com/industries",
     hasPart: industries.map((ind) => ({
       "@type": "WebPage",
       name: ind.name,
-      url: `https://kiddieaura.com/industries/${ind.slug}`,
+      url: `https://byumerfarooq.com/industries/${ind.slug}`,
       description: ind.metaDescription,
     })),
   };
