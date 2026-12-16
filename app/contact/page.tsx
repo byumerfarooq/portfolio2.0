@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { MagneticButton } from "@/components/lightswind/magnetic-button";
 import { LinkPreview } from "@/components/ui/link-preview";
@@ -71,6 +71,8 @@ const contactLinks = [
   },
 ];
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
 export default function ContactPage() {
   const [formData, setFormData] = useState({
     name: "",
@@ -84,35 +86,145 @@ export default function ContactPage() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submittedInfo, setSubmittedInfo] = useState({ name: "", email: "", company: "" });
   const [error, setError] = useState("");
+  const [invalidField, setInvalidField] = useState<"" | "name" | "email" | "message">("");
+  const [showMailtoFallback, setShowMailtoFallback] = useState(false);
+
+  const inFlightRef = useRef(false);
+  const errorRef = useRef<HTMLDivElement>(null);
+
+  const buildMailtoHref = () => {
+    const subject = encodeURIComponent(
+      `Project Inquiry from ${formData.name.trim() || "Website Visitor"}${formData.company.trim() ? ` (${formData.company.trim()})` : ""}`
+    );
+    const body = encodeURIComponent(
+      [
+        `Name: ${formData.name.trim()}`,
+        `Email: ${formData.email.trim()}`,
+        `Company: ${formData.company.trim() || "N/A"}`,
+        `Website: ${formData.website.trim() || "N/A"}`,
+        `Current Stack: ${formData.currentTools || "N/A"}`,
+        `Estimated Scope: ${formData.scope || "N/A"}`,
+        "",
+        "Automation Requirements:",
+        formData.message.trim(),
+      ].join("\n")
+    );
+    return `mailto:mumerfarooq557@gmail.com?subject=${subject}&body=${body}`;
+  };
+
+  const showError = (msg: string, field: "" | "name" | "email" | "message" = "", allowMailto = false) => {
+    setError(msg);
+    setInvalidField(field);
+    setShowMailtoFallback(allowMailto);
+    requestAnimationFrame(() => {
+      errorRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
-      setError("Please fill in your name, email, and details about your automation requirements.");
+    if (inFlightRef.current || isSubmitting) return;
+
+    const trimmedName = formData.name.trim();
+    const trimmedEmail = formData.email.trim();
+    const trimmedMessage = formData.message.trim();
+
+    if (trimmedName.length < 2) {
+      showError("Please enter your full name (at least 2 characters).", "name");
       return;
     }
+
+    if (!EMAIL_REGEX.test(trimmedEmail)) {
+      showError("Please enter a valid work email address.", "email");
+      return;
+    }
+
+    if (trimmedMessage.length < 10) {
+      showError("Please describe what you need automated (at least 10 characters).", "message");
+      return;
+    }
+
+    if (trimmedMessage.length > 4000) {
+      showError("Please keep your project details under 4,000 characters.", "message");
+      return;
+    }
+
+    if (typeof navigator !== "undefined" && !navigator.onLine) {
+      showError(
+        "You appear to be offline. Check your internet connection or send your brief via your email app below.",
+        "",
+        true
+      );
+      return;
+    }
+
     setError("");
+    setInvalidField("");
+    setShowMailtoFallback(false);
     setIsSubmitting(true);
+    inFlightRef.current = true;
+
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 15_000);
 
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        signal: controller.signal,
+        body: JSON.stringify({
+          name: trimmedName,
+          email: trimmedEmail,
+          company: formData.company.trim(),
+          website: formData.website.trim(),
+          currentTools: formData.currentTools,
+          scope: formData.scope,
+          message: trimmedMessage,
+          honeypot: formData.honeypot,
+        }),
       });
 
-      const data = (await response.json().catch(() => ({}))) as { error?: string };
+      const data = (await response.json().catch(() => null)) as {
+        ok?: boolean;
+        error?: string;
+        field?: "name" | "email" | "message";
+      } | null;
 
       if (!response.ok) {
-        setError(data.error || "Unable to send your inquiry right now. Please try again or email directly.");
+        const fallbackAllowed = response.status >= 429 || response.status === 502 || response.status === 503 || response.status === 504;
+        showError(
+          data?.error || "Unable to send your inquiry right now. You can retry or send directly via email below.",
+          data?.field || "",
+          fallbackAllowed
+        );
         return;
       }
 
+      setSubmittedInfo({
+        name: trimmedName,
+        email: trimmedEmail,
+        company: formData.company.trim(),
+      });
       setIsSubmitted(true);
-    } catch {
-      setError("Network error while sending your inquiry. Please check your connection and try again.");
+    } catch (err) {
+      if (err instanceof DOMException && err.name === "AbortError") {
+        showError(
+          "The request timed out. Please try again or send your brief directly via email below.",
+          "",
+          true
+        );
+      } else {
+        showError(
+          "Network error while sending your inquiry. Please check your connection or email directly below.",
+          "",
+          true
+        );
+      }
     } finally {
+      window.clearTimeout(timeoutId);
+      inFlightRef.current = false;
       setIsSubmitting(false);
     }
   };
@@ -129,6 +241,8 @@ export default function ContactPage() {
       honeypot: "",
     });
     setError("");
+    setInvalidField("");
+    setShowMailtoFallback(false);
     setIsSubmitted(false);
   };
 
@@ -285,10 +399,10 @@ export default function ContactPage() {
                   <CheckCircle size={52} className="text-[var(--emerald)] mx-auto animate-bounce" />
                   <h3 className="text-2xl font-heading font-semibold text-white">Strategy Request Received!</h3>
                   <p className="text-sm font-sans text-[var(--ice)]/85 max-w-md mx-auto leading-relaxed">
-                    Thank you, <span className="text-white font-semibold">{formData.name}</span>. I have received your operational details for <span className="text-[var(--accent)]">{formData.company || "your business"}</span>.
+                    Thank you, <span className="text-white font-semibold">{submittedInfo.name}</span>. I have received your operational details for <span className="text-[var(--accent)]">{submittedInfo.company || "your business"}</span>.
                   </p>
                   <p className="text-xs font-sans text-[var(--ice)]/70 max-w-md mx-auto">
-                    I will analyze your requirements and reach out via <span className="text-white">{formData.email}</span> within 24 hours with next steps and call availability.
+                    I will analyze your requirements and reach out via <span className="text-white">{submittedInfo.email}</span> within 24 hours with next steps and call availability.
                   </p>
                   <div className="pt-3">
                     <button
@@ -301,23 +415,42 @@ export default function ContactPage() {
                   </div>
                 </motion.div>
               ) : (
-                <form key="form" className="space-y-4.5" onSubmit={handleSubmit}>
-                  {/* Honeypot field for spam protection */}
-                  <div className="hidden" aria-hidden="true">
-                    <label htmlFor="contact-website-hp">Leave this field empty</label>
+                <form key="form" noValidate className="space-y-4.5" onSubmit={handleSubmit}>
+                  {/* Autofill-safe honeypot trap for automated bots */}
+                  <div
+                    aria-hidden="true"
+                    style={{ position: "absolute", left: "-9999px", width: "1px", height: "1px", overflow: "hidden" }}
+                  >
+                    <label htmlFor="hp_referral_code">Do not fill this field</label>
                     <input
-                      id="contact-website-hp"
+                      id="hp_referral_code"
+                      name="hp_referral_code"
                       type="text"
                       tabIndex={-1}
-                      autoComplete="off"
+                      autoComplete="new-password"
+                      data-lpignore="true"
+                      data-1p-ignore="true"
                       value={formData.honeypot}
                       onChange={(e) => setFormData({ ...formData, honeypot: e.target.value })}
                     />
                   </div>
 
                   {error && (
-                    <div role="alert" className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-sans">
-                      {error}
+                    <div
+                      ref={errorRef}
+                      role="alert"
+                      className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-xs font-sans space-y-2"
+                    >
+                      <p>{error}</p>
+                      {showMailtoFallback && (
+                        <a
+                          href={buildMailtoHref()}
+                          className="inline-flex items-center gap-1.5 text-[var(--accent)] font-semibold hover:underline"
+                        >
+                          <Envelope size={14} />
+                          <span>Send pre-filled brief via your Email App instead →</span>
+                        </a>
+                      )}
                     </div>
                   )}
 
@@ -328,10 +461,17 @@ export default function ContactPage() {
                       <input
                         type="text"
                         id="name"
+                        name="name"
                         required
+                        aria-invalid={invalidField === "name"}
                         value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full bg-[var(--background)]/60 border border-[var(--border-subtle)] rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-[var(--accent)] transition-colors font-sans text-sm"
+                        onChange={(e) => {
+                          if (invalidField === "name") setInvalidField("");
+                          setFormData({ ...formData, name: e.target.value });
+                        }}
+                        className={`w-full bg-[var(--background)]/60 border rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-[var(--accent)] transition-colors font-sans text-sm ${
+                          invalidField === "name" ? "border-red-400" : "border-[var(--border-subtle)]"
+                        }`}
                         placeholder="e.g. Alex Morgan"
                       />
                     </div>
@@ -340,10 +480,17 @@ export default function ContactPage() {
                       <input
                         type="email"
                         id="email"
+                        name="email"
                         required
+                        aria-invalid={invalidField === "email"}
                         value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full bg-[var(--background)]/60 border border-[var(--border-subtle)] rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-[var(--accent)] transition-colors font-sans text-sm"
+                        onChange={(e) => {
+                          if (invalidField === "email") setInvalidField("");
+                          setFormData({ ...formData, email: e.target.value });
+                        }}
+                        className={`w-full bg-[var(--background)]/60 border rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-[var(--accent)] transition-colors font-sans text-sm ${
+                          invalidField === "email" ? "border-red-400" : "border-[var(--border-subtle)]"
+                        }`}
                         placeholder="alex@company.com"
                       />
                     </div>
@@ -415,28 +562,42 @@ export default function ContactPage() {
 
                   {/* What do you need automated? */}
                   <div className="space-y-1">
-                    <label htmlFor="message" className="text-xs font-sans font-medium text-[var(--ice)]/80">
-                      What do you need automated? *
-                    </label>
+                    <div className="flex items-center justify-between">
+                      <label htmlFor="message" className="text-xs font-sans font-medium text-[var(--ice)]/80">
+                        What do you need automated? *
+                      </label>
+                      <span className="text-[11px] font-mono text-[var(--ice)]/50">
+                        {formData.message.length}/4000
+                      </span>
+                    </div>
                     <textarea
                       id="message"
+                      name="message"
                       rows={4}
                       required
+                      maxLength={4000}
+                      aria-invalid={invalidField === "message"}
                       value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full bg-[var(--background)]/60 border border-[var(--border-subtle)] rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-[var(--accent)] transition-colors font-sans resize-none text-sm"
+                      onChange={(e) => {
+                        if (invalidField === "message") setInvalidField("");
+                        setFormData({ ...formData, message: e.target.value });
+                      }}
+                      className={`w-full bg-[var(--background)]/60 border rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-[var(--accent)] transition-colors font-sans resize-none text-sm ${
+                        invalidField === "message" ? "border-red-400" : "border-[var(--border-subtle)]"
+                      }`}
                       placeholder="e.g. Inbound leads from Facebook ads need instant SMS response, AI qualification, calendar booking, and CRM pipeline assignment without manual staff input."
                     />
                   </div>
 
-                  {/* Submit Button */}
+                  {/* Submit Button (magnetic shift disabled so target stays steady on click) */}
                   <div className="pt-2">
                     <MagneticButton
                       type="submit"
                       disabled={isSubmitting}
+                      strength={0}
                       fullWidth={true}
                       variant="primary"
-                      className="w-full py-4 text-sm font-bold tracking-wider uppercase cursor-pointer"
+                      className="w-full py-4 text-sm font-bold tracking-wider uppercase cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                     >
                       {isSubmitting ? (
                         <span className="flex items-center gap-2">
