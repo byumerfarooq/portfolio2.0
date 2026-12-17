@@ -142,10 +142,10 @@ export function DotGrid({
           const r = Math.round(baseRgb.r + (activeRgb.r - baseRgb.r) * t);
           const g = Math.round(baseRgb.g + (activeRgb.g - baseRgb.g) * t);
           const b = Math.round(baseRgb.b + (activeRgb.b - baseRgb.b) * t);
-          const alpha = Math.min(1, 0.35 + 0.65 * t);
+          const alpha = Math.min(0.88, 0.28 + 0.6 * t);
 
           ctx.beginPath();
-          ctx.arc(ox, oy, radius * (1 + 0.45 * t), 0, Math.PI * 2);
+          ctx.arc(ox, oy, radius * (1 + 0.35 * t), 0, Math.PI * 2);
           ctx.fillStyle = `rgba(${r},${g},${b},${alpha})`;
           ctx.fill();
           continue; // Drawn as active dot: DO NOT add to baseDotsPath
@@ -165,6 +165,8 @@ export function DotGrid({
 
     return { totalKineticEnergy, activeDotsCount, isPointerActive };
   }, [activeRgb, baseColor, baseRgb, dotSize, proximity]);
+
+  const renderLoopRef = useRef<() => void>(() => {});
 
   // Dynamic RAF render loop
   const renderLoop = useCallback(() => {
@@ -194,8 +196,12 @@ export function DotGrid({
       return;
     }
 
-    rafIdRef.current = requestAnimationFrame(renderLoop);
+    rafIdRef.current = requestAnimationFrame(() => renderLoopRef.current());
   }, [drawFrame]);
+
+  useEffect(() => {
+    renderLoopRef.current = renderLoop;
+  }, [renderLoop]);
 
   const startLoop = useCallback(() => {
     if (isRunningRef.current || !isVisibleRef.current) return;

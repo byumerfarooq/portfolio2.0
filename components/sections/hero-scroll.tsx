@@ -7,7 +7,7 @@ import { MagneticButton } from "@/components/lightswind/magnetic-button";
 import { LiquidGlassButton } from "@/components/lightswind/liquid-glass-button";
 import HeroShutterText from "@/components/ui/hero-shutter-text";
 import { DotGrid } from "@/components/ui/DotGrid";
-import { ArrowRight, CalendarCheck, CheckCircle, Star, Lightning, SpeakerHigh, SpeakerSimpleSlash } from "@phosphor-icons/react";
+import { ArrowRight, CalendarCheck, CheckCircle, SpeakerHigh, SpeakerSimpleSlash } from "@phosphor-icons/react";
 import { SlantedGlassMarquee } from "@/components/ui/slanted-glass-marquee";
 import { TOOLS_DATA } from "@/lib/marquee-tools";
 
@@ -66,16 +66,16 @@ export function HeroScroll() {
       aria-label="Hero: Muhammad Umer Farooq CRM Automation Expert"
       className="relative min-h-[100dvh] bg-[var(--background)] text-white overflow-visible flex flex-col justify-between"
     >
-      {/* Interactive DotGrid background */}
-      <div className="absolute inset-0 z-0 pointer-events-auto opacity-40">
+      {/* Interactive DotGrid background (ambient layer) */}
+      <div className="absolute inset-0 z-0 pointer-events-auto opacity-45">
         <DotGrid
-          dotSize={6}
-          gap={24}
-          baseColor="rgba(184, 219, 217, 0.07)"
+          dotSize={5}
+          gap={26}
+          baseColor="rgba(184, 219, 217, 0.18)"
           activeColor="#ECB365"
-          proximity={140}
-          shockRadius={260}
-          shockStrength={4}
+          proximity={135}
+          shockRadius={240}
+          shockStrength={3.5}
         />
       </div>
 
@@ -161,7 +161,7 @@ export function HeroScroll() {
               </motion.div>
             </div>
 
-            {/* Right: Visual Card with Video & Sound Controls (5 cols) */}
+            {/* Right: Clean Intro Video Frame (5 cols) */}
             <motion.div
               initial={{ opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
@@ -169,7 +169,7 @@ export function HeroScroll() {
               className="lg:col-span-5 relative max-w-[360px] lg:max-w-full mx-auto w-full"
             >
               {/* Portrait video card */}
-              <div className="relative rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--surface)] shadow-2xl max-h-[380px] xl:max-h-[420px] group">
+              <div className="no-card-glow relative rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--surface)] shadow-2xl max-h-[380px] xl:max-h-[420px] group">
                 {/* Hero video with poster thumbnail: NO LOOP */}
                 <div
                   className="relative aspect-[4/4.5] w-full max-h-[380px] xl:max-h-[420px] overflow-hidden cursor-pointer"
@@ -185,72 +185,30 @@ export function HeroScroll() {
                     className="w-full h-full object-cover object-center [transform:translateZ(0)]"
                   />
 
-                  {/* Sound Toggle Floating Button */}
+                  {/* Minimal Sound Toggle */}
                   <button
+                    type="button"
                     onClick={toggleSound}
-                    className="absolute top-3 right-3 z-20 flex items-center gap-1.5 sm:gap-2 bg-[var(--background)]/90 backdrop-blur-md px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full border border-[var(--accent)]/40 hover:border-[var(--accent)] text-white text-xs font-sans font-medium transition-all shadow-xl cursor-pointer"
+                    className="absolute bottom-3.5 right-3.5 z-20 flex items-center gap-1.5 bg-[var(--background)]/80 backdrop-blur-md px-3 py-1.5 rounded-full border border-[var(--border-subtle)] hover:border-[var(--accent)] text-white text-xs font-sans font-medium transition-colors shadow-lg cursor-pointer whitespace-nowrap"
                     aria-label={isMuted ? "Unmute video audio" : "Mute video audio"}
                   >
                     {isMuted ? (
                       <>
-                        <SpeakerSimpleSlash size={16} className="text-[var(--accent)] animate-pulse" />
-                        <span className="text-[11px] text-[var(--accent)] font-sans font-semibold">Tap to Play Audio</span>
+                        <SpeakerSimpleSlash size={15} className="text-[var(--accent)]" />
+                        <span className="text-[11px] text-white/95 font-sans font-medium">Unmute</span>
                       </>
                     ) : (
                       <>
-                        <SpeakerHigh size={16} className="text-[var(--emerald)]" />
-                        <span className="text-[11px] text-[var(--emerald)] font-sans font-semibold">Playing Audio</span>
+                        <SpeakerHigh size={15} className="text-emerald-400" />
+                        <span className="text-[11px] text-emerald-400 font-sans font-medium">Sound On</span>
                       </>
                     )}
                   </button>
 
-                  {/* Bottom gradient overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[var(--surface)] via-[var(--surface)]/15 to-transparent pointer-events-none" />
-                </div>
-
-                {/* Floating name card at bottom */}
-                <div className="absolute bottom-0 inset-x-0 p-4 pointer-events-none">
-                  <div className="bg-[var(--background)]/85 backdrop-blur-md rounded-xl p-3 border border-[var(--border-subtle)]">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <p className="font-heading font-semibold text-white text-xs sm:text-sm">Muhammad Umer Farooq</p>
-                        <p className="text-[11px] text-[var(--ice)]/70 font-sans mt-0.5">CRM &amp; Automation Expert</p>
-                      </div>
-                      <div className="flex items-center gap-1 bg-[var(--emerald)]/20 border border-[var(--emerald)]/40 rounded-full px-2.5 py-1">
-                        <Lightning size={12} className="text-[var(--emerald)]" />
-                        <span className="text-[11px] text-[var(--emerald)] font-sans font-medium">Available</span>
-                      </div>
-                    </div>
-                  </div>
+                  {/* Soft bottom edge vignette */}
+                  <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[var(--background)]/65 to-transparent pointer-events-none" />
                 </div>
               </div>
-
-              {/* Floating star rating badge */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.4, delay: 0.6 }}
-                className="absolute -top-3 -left-3 bg-[var(--surface-elevated)] border border-[var(--border-subtle)] rounded-xl p-2.5 shadow-xl hidden sm:block"
-              >
-                <div className="flex items-center gap-1">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} size={11} className="fill-[var(--coral)] text-[var(--coral)]" />
-                  ))}
-                  <span className="text-[11px] font-sans font-bold text-white ml-1">5.0</span>
-                </div>
-                <p className="text-[11px] font-sans text-[var(--ice)]/80 mt-0.5">50+ Automations Delivered</p>
-              </motion.div>
-
-              {/* Floating workflow badge */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.4, delay: 0.7 }}
-                className="absolute -bottom-3 -right-3 bg-[var(--accent)] rounded-xl p-2.5 shadow-xl hidden sm:block text-black font-bold"
-              >
-                <p className="text-[11px] font-sans font-bold leading-tight">Automation</p>
-                <p className="text-[11px] font-sans font-bold leading-tight">Expert</p>
-              </motion.div>
             </motion.div>
           </div>
         </div>

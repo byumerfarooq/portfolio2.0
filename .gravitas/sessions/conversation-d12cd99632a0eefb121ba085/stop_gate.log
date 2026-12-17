@@ -6,15 +6,3 @@
 {"timestamp": "2026-12-01T16:59:33.590692+00:00", "decision": "continue", "reason": "Completion gate: contract is missing or invalid; cannot verify completion"}
 {"timestamp": "2026-12-01T16:59:40.768508+00:00", "decision": "continue", "reason": "Completion gate: contract is missing or invalid; cannot verify completion"}
 {"timestamp": "2026-12-01T16:59:52.460516+00:00", "decision": "allow-unverified", "reason": "Completion gate circuit breaker: 3+ verification cycles. Terminating as UNVERIFIED, not as completion: contract missing or invalid"}
-{"timestamp": "2026-12-16T16:15:06.265055+00:00", "decision": "continue", "reason": "Completion gate: contract is missing or invalid; cannot verify completion"}
-{"timestamp": "2026-12-16T16:15:15.106811+00:00", "decision": "continue", "reason": "Completion gate: contract is missing or invalid; cannot verify completion"}
-{"timestamp": "2026-12-16T16:15:24.483592+00:00", "decision": "continue", "reason": "Completion gate: contract is missing or invalid; cannot verify completion"}
-{"timestamp": "2026-12-16T16:15:33.274526+00:00", "decision": "allow-unverified", "reason": "Completion gate circuit breaker: 3+ verification cycles. Terminating as UNVERIFIED, not as completion: contract missing or invalid"}
-{"timestamp": "2026-12-16T16:16:41.215034+00:00", "decision": "continue", "reason": "Completion gate: contract is missing or invalid; cannot verify completion"}
-{"timestamp": "2026-12-16T16:16:50.186898+00:00", "decision": "continue", "reason": "Completion gate: contract is missing or invalid; cannot verify completion"}
-{"timestamp": "2026-12-16T16:17:00.988510+00:00", "decision": "continue", "reason": "Completion gate: contract is missing or invalid; cannot verify completion"}
-{"timestamp": "2026-12-16T16:17:09.072260+00:00", "decision": "allow-unverified", "reason": "Completion gate circuit breaker: 3+ verification cycles. Terminating as UNVERIFIED, not as completion: contract missing or invalid"}
-{"timestamp": "2026-12-16T16:37:33.585665+00:00", "decision": "continue", "reason": "Completion gate: contract is missing or invalid; cannot verify completion"}
-{"timestamp": "2026-12-16T16:37:52.435237+00:00", "decision": "continue", "reason": "Completion gate: contract is missing or invalid; cannot verify completion"}
-{"timestamp": "2026-12-16T16:38:06.466499+00:00", "decision": "continue", "reason": "Completion gate: contract is missing or invalid; cannot verify completion"}
-{"timestamp": "2026-12-16T16:38:18.905635+00:00", "decision": "allow-unverified", "reason": "Completion gate circuit breaker: 3+ verification cycles. Terminating as UNVERIFIED, not as completion: contract missing or invalid"}

@@ -117,7 +117,7 @@ export function SlantedGlassMarquee({
           {displayItems.map((item, i) => (
             <div
               key={i}
-              className="inline-flex items-center gap-2 sm:gap-3.5 px-4 sm:px-8 transition-all duration-300 hover:scale-105 shrink-0"
+              className="inline-flex items-center gap-2.5 sm:gap-3.5 px-6 sm:px-9 transition-all duration-300 hover:scale-105 shrink-0"
               style={{
                 fontFamily: FONT_FAMILY,
                 fontSize: "clamp(0.95rem, 2.5vw, 1.15rem)",
@@ -135,7 +135,6 @@ export function SlantedGlassMarquee({
                 </span>
               )}
               <span className="text-white font-bold">{item.name}</span>
-              <span className="ml-6 text-[var(--accent)] font-sans text-lg opacity-80">✦</span>
             </div>
           ))}
         </div>

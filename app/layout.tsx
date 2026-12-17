@@ -60,6 +60,7 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { LenisProvider } from "@/components/providers/lenis-provider";
 import { ThemeProvider } from "@/components/providers/theme-provider";
+import { CardGlowController } from "@/components/providers/card-glow-controller";
 
 export default function RootLayout({
   children,
@@ -136,6 +137,7 @@ export default function RootLayout({
             </a>
 
             <Header />
+            <CardGlowController />
 
             <main id="main-content">
               {children}

@@ -1,14 +1,15 @@
 "use client";
 
-import React, { useRef, useEffect, useCallback, useState } from "react";
+import React, { useRef, useEffect, useCallback } from "react";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 
 // ─── Physics constants ────────────────────────────────────────────────────────
-const SPRING_K = 0;          // Real pendulum relies on gravity
-const DAMPING = 0.92;       // Air resistance for smooth natural swing
-const GRAVITY = 3000;       // Gravity scalar for snappy momentum
+const SPRING_K = 0;           // Real pendulum relies on gravity
+const DAMPING = 0.85;         // Smooth air resistance for big flicks
+const GRAVITY = 1750;         // Natural ~2.2s period (neither too fast nor too slow)
 const MASS = 1;
+const AMBIENT_ANGLE = 0.095;  // ~5.4° gentle "recently touched" swing arc
 
 interface CardPhysicsState {
   angle: number;   // radians from vertical
@@ -205,11 +206,15 @@ export const HangingIdCard = ({
   accentColor = "#ECB365",
   avatarUrl = "/hero-portrait.webp",
 }: HangingIdCardProps) => {
-  const physRef = useRef<CardPhysicsState>({ angle: 0, vel: 0 });
+  const physRef = useRef<CardPhysicsState>({ angle: -AMBIENT_ANGLE, vel: 0.16 });
   const rafRef = useRef<number | null>(null);
   const prevTimeRef = useRef<number | null>(null);
-  const prevAngleRef = useRef<number>(0);
+  const prevAngleRef = useRef<number>(-AMBIENT_ANGLE);
   const isDraggingRef = useRef(false);
+  const didDragRef = useRef(false);
+  const isVisibleRef = useRef(true);
+  const reducedMotionRef = useRef(false);
+  const containerRef = useRef<HTMLDivElement>(null);
   const pendulumRef = useRef<HTMLDivElement>(null);
 
   const dragStartX = useRef(0);
@@ -226,32 +231,58 @@ export const HangingIdCard = ({
   const tickRef = useRef<((now: number) => void) | null>(null);
 
   const tick = useCallback((now: number) => {
+    if (!isVisibleRef.current && !isDraggingRef.current) {
+      rafRef.current = null;
+      return;
+    }
+
     if (prevTimeRef.current === null) { prevTimeRef.current = now; }
     const dt = Math.min((now - prevTimeRef.current) / 1000, 0.05); // cap at 50ms
     prevTimeRef.current = now;
 
     const s = physRef.current;
     if (!isDraggingRef.current) {
-      // Realistic pendulum: L is approximate center of mass
       const L = ropeLength + 100;
-      const torque =
-        -(GRAVITY / L) * Math.sin(s.angle) -
-        (DAMPING / MASS) * s.vel -
-        (SPRING_K / MASS) * s.angle;
+      const omegaSq = GRAVITY / L;
+      const gravityTorque = -omegaSq * Math.sin(s.angle) - (SPRING_K / MASS) * s.angle;
 
-      s.vel += torque * dt;
+      // Compare current mechanical energy against gentle "recently touched" ambient target
+      const targetEnergy = 0.5 * omegaSq * AMBIENT_ANGLE * AMBIENT_ANGLE;
+      const currentEnergy = 0.5 * s.vel * s.vel + omegaSq * (1 - Math.cos(s.angle));
+
+      let dampingTorque: number;
+      if (reducedMotionRef.current) {
+        dampingTorque = -(DAMPING * 1.6 / MASS) * s.vel;
+      } else if (currentEnergy >= targetEnergy) {
+        // Above ambient swing (e.g. after drag/flick): damp smoothly back down
+        dampingTorque = -(DAMPING / MASS) * s.vel;
+      } else {
+        // Below ambient swing: softly sustain a subtle natural sway
+        const energyRatio = currentEnergy / Math.max(targetEnergy, 1e-6);
+        dampingTorque = 0.55 * (1 - energyRatio) * s.vel;
+        if (Math.abs(s.angle) < 0.005 && Math.abs(s.vel) < 0.02) {
+          s.vel = 0.16;
+        }
+      }
+
+      s.vel += (gravityTorque + dampingTorque) * dt;
       s.angle += s.vel * dt;
 
       applyAngle(s.angle);
 
-      if (Math.abs(s.angle) > 0.001 || Math.abs(s.vel) > 0.001) {
+      const keepRunning =
+        !reducedMotionRef.current ||
+        Math.abs(s.angle) > 0.001 ||
+        Math.abs(s.vel) > 0.001;
+
+      if (keepRunning) {
         if (tickRef.current) {
           rafRef.current = requestAnimationFrame(tickRef.current);
         }
       } else {
-        // settled perfectly at bottom
         s.angle = 0; s.vel = 0;
         applyAngle(0);
+        rafRef.current = null;
       }
     } else {
       // Track velocity while dragging so we can "flick" it
@@ -277,21 +308,63 @@ export const HangingIdCard = ({
     }
   }, []);
 
+  // Respect prefers-reduced-motion & only animate while visible in viewport
+  useEffect(() => {
+    reducedMotionRef.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotionRef.current) {
+      physRef.current = { angle: 0, vel: 0 };
+      applyAngle(0);
+      return;
+    }
+
+    applyAngle(physRef.current.angle);
+
+    const el = containerRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const [entry] = entries;
+        isVisibleRef.current = entry.isIntersecting;
+        if (entry.isIntersecting) {
+          if (Math.abs(physRef.current.angle) < 0.02 && Math.abs(physRef.current.vel) < 0.05) {
+            physRef.current = { angle: -AMBIENT_ANGLE, vel: 0.16 };
+          }
+          startPhysics();
+        } else if (rafRef.current) {
+          cancelAnimationFrame(rafRef.current);
+          rafRef.current = null;
+        }
+      },
+      { threshold: 0.05 }
+    );
+
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      if (rafRef.current) {
+        cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+    };
+  }, [applyAngle, startPhysics]);
+
   // ── Pointer events ──────────────────────────────────────────────────────────
   const onPointerDown = useCallback((e: React.PointerEvent) => {
+    if ((e.target as HTMLElement).closest("a")) return;
     e.currentTarget.setPointerCapture(e.pointerId);
     isDraggingRef.current = true;
+    didDragRef.current = false;
     dragStartX.current = e.clientX;
     dragAngle0.current = physRef.current.angle;
     prevAngleRef.current = physRef.current.angle;
-    if (rafRef.current) cancelAnimationFrame(rafRef.current);
-    prevTimeRef.current = null;
-    rafRef.current = requestAnimationFrame(tick);
-  }, [tick]);
+    startPhysics();
+  }, [startPhysics]);
 
   const onPointerMove = useCallback((e: React.PointerEvent) => {
     if (!isDraggingRef.current) return;
     const dx = e.clientX - dragStartX.current;
+    if (Math.abs(dx) > 5) didDragRef.current = true;
     const L = ropeLength + 100;
     const newAngle = dragAngle0.current - dx / L;
     const clamped = Math.max(-0.85, Math.min(0.85, newAngle));
@@ -300,22 +373,23 @@ export const HangingIdCard = ({
   }, [ropeLength, applyAngle]);
 
   const onPointerUp = useCallback((e: React.PointerEvent) => {
-    e.currentTarget.releasePointerCapture(e.pointerId);
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
     isDraggingRef.current = false;
   }, []);
 
   // ── Click impulse (tap) ─────────────────────────────────────────────────────
-  const onCardClick = useCallback(() => {
-    if (Math.abs(physRef.current.vel) < 0.1 && Math.abs(physRef.current.angle) < 0.05) {
-      physRef.current.vel = 3.5; // Give it a satisfying push
-      startPhysics();
-    }
+  const onCardClick = useCallback((e: React.MouseEvent) => {
+    if ((e.target as HTMLElement).closest("a") || didDragRef.current) return;
+    const dir = physRef.current.vel >= 0 ? 1 : -1;
+    physRef.current.vel = Math.max(-4.5, Math.min(4.5, physRef.current.vel + dir * 2.1));
+    startPhysics();
   }, [startPhysics]);
-
-  useEffect(() => () => { if (rafRef.current) cancelAnimationFrame(rafRef.current); }, []);
 
   return (
     <div
+      ref={containerRef}
       className={cn("inline-flex flex-col items-center select-none h-fit shrink-0 self-center", className)}
       style={{ touchAction: "pan-y" }}
     >
