@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Calendar, Clock, BookOpen, CalendarCheck, ChevronRight } from "lucide-react";
 import { MagneticButton } from "@/components/lightswind/magnetic-button";
+import { getWpPostBySlug } from "@/lib/wordpress";
 
 interface BlogContentSection {
   sectionTitle: string;
@@ -184,7 +185,8 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
 export default async function BlogPostDetail({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const post = blogMap[id];
+  const wpPost = await getWpPostBySlug(id);
+  const post = wpPost || blogMap[id];
 
   if (!post) {
     return (
@@ -285,32 +287,41 @@ export default async function BlogPostDetail({ params }: { params: Promise<{ id:
           </p>
 
           <div className="space-y-10">
-            {post.content.map((sec: BlogContentSection, index: number) => (
-              <section key={index} className="space-y-3.5">
-                <h2 className="text-xl sm:text-2xl font-heading font-semibold text-white">
-                  {sec.sectionTitle}
-                </h2>
-                {sec.paragraphs.map((para: string, idx: number) => (
-                  <p key={idx} className="text-[var(--ice)]/80 font-sans text-sm sm:text-base leading-relaxed">
-                    {para}
-                  </p>
-                ))}
-              </section>
-            ))}
+            {"htmlContent" in post && post.htmlContent ? (
+              <div
+                className="prose prose-invert max-w-none text-[var(--ice)]/85 font-sans text-sm sm:text-base leading-relaxed space-y-6 [&_h2]:text-xl [&_h2]:sm:text-2xl [&_h2]:font-heading [&_h2]:font-semibold [&_h2]:text-white [&_h3]:text-lg [&_h3]:font-heading [&_h3]:font-semibold [&_h3]:text-white [&_a]:text-[var(--accent)] [&_a]:underline [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5"
+                dangerouslySetInnerHTML={{ __html: post.htmlContent }}
+              />
+            ) : (
+              post.content.map((sec: BlogContentSection, index: number) => (
+                <section key={index} className="space-y-3.5">
+                  <h2 className="text-xl sm:text-2xl font-heading font-semibold text-white">
+                    {sec.sectionTitle}
+                  </h2>
+                  {sec.paragraphs.map((para: string, idx: number) => (
+                    <p key={idx} className="text-[var(--ice)]/80 font-sans text-sm sm:text-base leading-relaxed">
+                      {para}
+                    </p>
+                  ))}
+                </section>
+              ))
+            )}
           </div>
 
           {/* Key Takeaways */}
-          <div className="pt-8 border-t border-[var(--border-subtle)] space-y-4">
-            <h3 className="text-xs font-sans uppercase tracking-[0.2em] text-[var(--ice)]/60 flex items-center gap-2">
-              <BookOpen size={14} className="text-[var(--accent)]" />
-              Key Takeaways
-            </h3>
-            <ul className="space-y-2.5 pl-5 list-disc text-[var(--ice)]/85 font-sans text-xs sm:text-sm leading-relaxed">
-              {post.takeaways.map((takeaway: string, idx: number) => (
-                <li key={idx}>{takeaway}</li>
-              ))}
-            </ul>
-          </div>
+          {post.takeaways.length > 0 && (
+            <div className="pt-8 border-t border-[var(--border-subtle)] space-y-4">
+              <h3 className="text-xs font-sans uppercase tracking-[0.2em] text-[var(--ice)]/60 flex items-center gap-2">
+                <BookOpen size={14} className="text-[var(--accent)]" />
+                Key Takeaways
+              </h3>
+              <ul className="space-y-2.5 pl-5 list-disc text-[var(--ice)]/85 font-sans text-xs sm:text-sm leading-relaxed">
+                {post.takeaways.map((takeaway: string, idx: number) => (
+                  <li key={idx}>{takeaway}</li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
 
         {/* Section 24: Explicit Author Box */}
