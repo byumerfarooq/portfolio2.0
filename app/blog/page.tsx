@@ -47,6 +47,7 @@ export default async function BlogPage() {
       date: p.date,
       readTime: p.readTime,
       excerpt: p.excerpt,
+      featuredImage: p.featuredImage,
     })),
     ...fallbackPosts.filter((p) => !wpSlugs.has(p.slug)),
   ];

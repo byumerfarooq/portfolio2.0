@@ -13,6 +13,7 @@ export interface BlogListItem {
   date: string;
   readTime: string;
   excerpt: string;
+  featuredImage?: string;
 }
 
 export function BlogListClient({ posts }: { posts: BlogListItem[] }) {
@@ -74,6 +75,17 @@ export function BlogListClient({ posts }: { posts: BlogListItem[] }) {
                         {post.readTime}
                       </span>
                     </div>
+
+                    {/* Featured Image */}
+                    {post.featuredImage && (
+                      <div className="mb-4 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)]">
+                        <img
+                          src={post.featuredImage}
+                          alt={post.title}
+                          className="w-full h-52 sm:h-64 object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                        />
+                      </div>
+                    )}
 
                     {/* Title */}
                     <h2 className="text-2xl md:text-3xl font-heading font-semibold text-white group-hover:text-[var(--accent)] transition-colors leading-snug">

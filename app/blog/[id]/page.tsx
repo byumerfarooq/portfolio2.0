@@ -21,6 +21,7 @@ interface BlogPostItem {
   content: BlogContentSection[];
   takeaways: string[];
   serviceLink?: { title: string; href: string };
+  featuredImage?: string;
 }
 
 const rawBlogPosts: BlogPostItem[] = [
@@ -279,6 +280,17 @@ export default async function BlogPostDetail({ params }: { params: Promise<{ id:
             </div>
           </div>
         </header>
+
+        {/* Featured Image */}
+        {post.featuredImage && (
+          <div className="mb-10 overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)]">
+            <img
+              src={post.featuredImage}
+              alt={post.title}
+              className="w-full max-h-[480px] object-cover"
+            />
+          </div>
+        )}
 
         {/* Content Box */}
         <div className="bg-[var(--surface)] border border-[var(--border-subtle)] rounded-3xl p-6 sm:p-10 md:p-12 mb-12 shadow-2xl space-y-10">
