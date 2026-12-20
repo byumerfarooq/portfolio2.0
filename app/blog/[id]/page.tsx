@@ -293,108 +293,108 @@ export default async function BlogPostDetail({ params }: { params: Promise<{ id:
         )}
 
         {/* Content Box */}
-        <div className="bg-[var(--surface)] border border-[var(--border-subtle)] rounded-3xl p-6 sm:p-10 md:p-12 mb-12 shadow-2xl space-y-10">
-          <p className="text-base sm:text-lg text-[var(--ice)] font-sans italic leading-relaxed border-l-2 border-[var(--accent)] pl-5">
-            {post.overview}
-          </p>
+          <div className="rounded-3xl p-6 sm:p-10 md:p-12 mb-12 space-y-10">
+            <p className="text-base sm:text-lg text-[var(--ice)] font-sans italic leading-relaxed border-l-2 border-[var(--accent)] pl-5">
+              {post.overview}
+            </p>
 
-          <div className="space-y-10">
-            {"htmlContent" in post && post.htmlContent ? (
-              <div
-                className="prose prose-invert max-w-none text-[var(--ice)]/85 font-sans text-sm sm:text-base leading-relaxed space-y-6 [&_h2]:text-xl [&_h2]:sm:text-2xl [&_h2]:font-heading [&_h2]:font-semibold [&_h2]:text-white [&_h3]:text-lg [&_h3]:font-heading [&_h3]:font-semibold [&_h3]:text-white [&_a]:text-[var(--accent)] [&_a]:underline [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5"
-                dangerouslySetInnerHTML={{ __html: post.htmlContent }}
-              />
-            ) : (
-              post.content.map((sec: BlogContentSection, index: number) => (
-                <section key={index} className="space-y-3.5">
-                  <h2 className="text-xl sm:text-2xl font-heading font-semibold text-white">
-                    {sec.sectionTitle}
-                  </h2>
-                  {sec.paragraphs.map((para: string, idx: number) => (
-                    <p key={idx} className="text-[var(--ice)]/80 font-sans text-sm sm:text-base leading-relaxed">
-                      {para}
-                    </p>
+            <div className="space-y-10">
+              {"htmlContent" in post && post.htmlContent ? (
+                <div
+                  className="prose prose-invert max-w-none text-[var(--ice)]/85 font-sans text-sm sm:text-base leading-relaxed space-y-6 [&_h2]:text-xl [&_h2]:sm:text-2xl [&_h2]:font-heading [&_h2]:font-semibold [&_h2]:text-white [&_h3]:text-lg [&_h3]:font-heading [&_h3]:font-semibold [&_h3]:text-white [&_a]:text-[var(--accent)] [&_a]:underline [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_table]:w-full [&_table]:border-collapse [&_table]:my-6 [&_table]:text-sm [&_th]:border [&_th]:border-[var(--border-subtle)] [&_th]:bg-[var(--surface-elevated)] [&_th]:px-4 [&_th]:py-3 [&_th]:text-left [&_th]:font-semibold [&_th]:text-white [&_td]:border [&_td]:border-[var(--border-subtle)] [&_td]:px-4 [&_td]:py-3 [&_td]:align-top"
+                  dangerouslySetInnerHTML={{ __html: post.htmlContent }}
+                />
+              ) : (
+                post.content.map((sec: BlogContentSection, index: number) => (
+                  <section key={index} className="space-y-3.5">
+                    <h2 className="text-xl sm:text-2xl font-heading font-semibold text-white">
+                      {sec.sectionTitle}
+                    </h2>
+                    {sec.paragraphs.map((para: string, idx: number) => (
+                      <p key={idx} className="text-[var(--ice)]/80 font-sans text-sm sm:text-base leading-relaxed">
+                        {para}
+                      </p>
+                    ))}
+                  </section>
+                ))
+              )}
+            </div>
+
+            {/* Key Takeaways */}
+            {post.takeaways.length > 0 && (
+              <div className="pt-8 border-t border-[var(--border-subtle)] space-y-4">
+                <h3 className="text-xs font-sans uppercase tracking-[0.2em] text-[var(--ice)]/60 flex items-center gap-2">
+                  <BookOpen size={14} className="text-[var(--accent)]" />
+                  Key Takeaways
+                </h3>
+                <ul className="space-y-2.5 pl-5 list-disc text-[var(--ice)]/85 font-sans text-xs sm:text-sm leading-relaxed">
+                  {post.takeaways.map((takeaway: string, idx: number) => (
+                    <li key={idx}>{takeaway}</li>
                   ))}
-                </section>
-              ))
+                </ul>
+              </div>
             )}
           </div>
 
-          {/* Key Takeaways */}
-          {post.takeaways.length > 0 && (
-            <div className="pt-8 border-t border-[var(--border-subtle)] space-y-4">
-              <h3 className="text-xs font-sans uppercase tracking-[0.2em] text-[var(--ice)]/60 flex items-center gap-2">
-                <BookOpen size={14} className="text-[var(--accent)]" />
-                Key Takeaways
-              </h3>
-              <ul className="space-y-2.5 pl-5 list-disc text-[var(--ice)]/85 font-sans text-xs sm:text-sm leading-relaxed">
-                {post.takeaways.map((takeaway: string, idx: number) => (
-                  <li key={idx}>{takeaway}</li>
-                ))}
-              </ul>
+          {/* Section 24: Explicit Author Box */}
+          <div className="p-6 sm:p-8 rounded-3xl bg-[var(--surface-elevated)] border border-[var(--border-subtle)] mb-10 flex flex-col sm:flex-row items-center sm:items-start gap-5">
+            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[var(--accent)] to-[var(--accent-hover)] text-black font-heading font-bold text-xl flex items-center justify-center shrink-0 shadow-lg">
+              UF
+            </div>
+            <div className="space-y-2 text-center sm:text-left">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
+                <h3 className="text-lg font-heading font-semibold text-white">Muhammad Umer Farooq</h3>
+                <span className="text-xs font-sans text-[var(--accent)] font-medium">GoHighLevel &amp; n8n Automation Expert</span>
+              </div>
+              <p className="text-xs sm:text-sm font-sans text-[var(--ice)]/75 leading-relaxed">
+                I build production-grade GoHighLevel CRM architectures, n8n API orchestration pipelines, and AI conversational workflows for growing service businesses.
+              </p>
+              <div className="pt-1">
+                <Link href="/about" className="text-xs font-sans font-bold text-[var(--accent)] hover:underline inline-flex items-center gap-1">
+                  <span>Learn more about my background &amp; engineering approach</span>
+                  <ChevronRight size={14} />
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          {/* Section 28: Commercial Blog-to-Service CTA */}
+          {post.serviceLink && (
+            <div className="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--accent)]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
+              <div>
+                <span className="text-[11px] font-sans font-bold uppercase tracking-wider text-[var(--accent)] block mb-1">
+                  Implementation Service
+                </span>
+                <p className="text-sm font-heading font-semibold text-white">
+                  Need this {post.serviceLink.title} system built for your company?
+                </p>
+              </div>
+              <Link
+                href={post.serviceLink.href}
+                className="inline-flex items-center gap-1.5 text-xs font-sans font-bold text-[var(--accent)] hover:underline shrink-0"
+              >
+                <span>Explore {post.serviceLink.title} →</span>
+              </Link>
             </div>
           )}
-        </div>
 
-        {/* Section 24: Explicit Author Box */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-[var(--surface-elevated)] border border-[var(--border-subtle)] mb-10 flex flex-col sm:flex-row items-center sm:items-start gap-5">
-          <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[var(--accent)] to-[var(--accent-hover)] text-black font-heading font-bold text-xl flex items-center justify-center shrink-0 shadow-lg">
-            UF
-          </div>
-          <div className="space-y-2 text-center sm:text-left">
-            <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
-              <h3 className="text-lg font-heading font-semibold text-white">Muhammad Umer Farooq</h3>
-              <span className="text-xs font-sans text-[var(--accent)] font-medium">GoHighLevel &amp; n8n Automation Expert</span>
-            </div>
-            <p className="text-xs sm:text-sm font-sans text-[var(--ice)]/75 leading-relaxed">
-              I build production-grade GoHighLevel CRM architectures, n8n API orchestration pipelines, and AI conversational workflows for growing service businesses.
+          {/* CTA to Strategy Consultation */}
+          <div className="text-center p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-[var(--surface-elevated)] to-[var(--surface)] border border-[var(--accent)]/30 shadow-xl space-y-4">
+            <h2 className="text-2xl sm:text-3xl font-heading font-semibold text-white">
+              Learn how I can build this workflow for your business.
+            </h2>
+            <p className="text-[var(--ice)]/75 font-sans text-xs sm:text-sm max-w-lg mx-auto leading-relaxed">
+              Every business process is unique. Let&apos;s map out your exact triggers, actions, and CRM milestones during a 1-on-1 strategy call.
             </p>
-            <div className="pt-1">
-              <Link href="/about" className="text-xs font-sans font-bold text-[var(--accent)] hover:underline inline-flex items-center gap-1">
-                <span>Learn more about my background &amp; engineering approach</span>
-                <ChevronRight size={14} />
+            <div className="pt-2">
+              <Link href="/contact">
+                <MagneticButton variant="primary" size="md" className="h-12 px-8 font-bold">
+                  <CalendarCheck size={18} />
+                  <span>Book Complimentary Call</span>
+                </MagneticButton>
               </Link>
             </div>
           </div>
-        </div>
-
-        {/* Section 28: Commercial Blog-to-Service CTA */}
-        {post.serviceLink && (
-          <div className="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--accent)]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
-            <div>
-              <span className="text-[11px] font-sans font-bold uppercase tracking-wider text-[var(--accent)] block mb-1">
-                Implementation Service
-              </span>
-              <p className="text-sm font-heading font-semibold text-white">
-                Need this {post.serviceLink.title} system built for your company?
-              </p>
-            </div>
-            <Link
-              href={post.serviceLink.href}
-              className="inline-flex items-center gap-1.5 text-xs font-sans font-bold text-[var(--accent)] hover:underline shrink-0"
-            >
-              <span>Explore {post.serviceLink.title} →</span>
-            </Link>
-          </div>
-        )}
-
-        {/* CTA to Strategy Consultation */}
-        <div className="text-center p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-[var(--surface-elevated)] to-[var(--surface)] border border-[var(--accent)]/30 shadow-xl space-y-4">
-          <h2 className="text-2xl sm:text-3xl font-heading font-semibold text-white">
-            Learn how I can build this workflow for your business.
-          </h2>
-          <p className="text-[var(--ice)]/75 font-sans text-xs sm:text-sm max-w-lg mx-auto leading-relaxed">
-            Every business process is unique. Let&apos;s map out your exact triggers, actions, and CRM milestones during a 1-on-1 strategy call.
-          </p>
-          <div className="pt-2">
-            <Link href="/contact">
-              <MagneticButton variant="primary" size="md" className="h-12 px-8 font-bold">
-                <CalendarCheck size={18} />
-                <span>Book Complimentary Call</span>
-              </MagneticButton>
-            </Link>
-          </div>
-        </div>
       </article>
     </div>
   );
