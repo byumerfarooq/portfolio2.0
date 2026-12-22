@@ -8,6 +8,7 @@ const services = [
   {
     icon: <Gear size={28} />,
     title: "CRM Setup (GoHighLevel)",
+    href: "/services/gohighlevel-crm-setup",
     description: "Complete setup of your CRM system tailored to your exact business workflow. From pipelines to automations, I build it end-to-end.",
     colSpan: "sm:col-span-2 md:col-span-2 md:row-span-2",
     featured: true,
@@ -15,6 +16,7 @@ const services = [
   {
     icon: <Lightning size={24} />,
     title: "Workflow Automation",
+    href: "/services/gohighlevel-automation",
     description: "Automating repetitive business tasks using GoHighLevel, n8n, and Zapier to save hours every day.",
     colSpan: "sm:col-span-1 md:col-span-1",
     featured: false,
@@ -22,6 +24,7 @@ const services = [
   {
     icon: <Funnel size={24} />,
     title: "Funnel Building",
+    href: "/services",
     description: "High-converting sales funnels designed to generate and nurture leads on autopilot.",
     colSpan: "sm:col-span-1 md:col-span-1",
     featured: false,
@@ -29,6 +32,7 @@ const services = [
   {
     icon: <Users size={24} />,
     title: "Lead Management Systems",
+    href: "/services/lead-follow-up-automation",
     description: "Organized lead tracking to improve conversions and follow-up rates significantly.",
     colSpan: "sm:col-span-1 md:col-span-1",
     featured: false,
@@ -36,6 +40,7 @@ const services = [
   {
     icon: <Envelope size={24} />,
     title: "SMS & Email Automation",
+    href: "/services/lead-follow-up-automation",
     description: "Automated communication systems for client engagement, nurturing, and retention.",
     colSpan: "sm:col-span-1 md:col-span-1",
     featured: false,
@@ -43,6 +48,7 @@ const services = [
   {
     icon: <Robot size={28} />,
     title: "AI Chatbots",
+    href: "/services/ai-chatbot-development",
     description: "Smart AI-powered chat systems for lead qualification and 24/7 customer support, integrated directly into your CRM.",
     colSpan: "sm:col-span-2 md:col-span-2",
     featured: true,
@@ -50,6 +56,7 @@ const services = [
   {
     icon: <CalendarCheck size={24} />,
     title: "Appointment Booking Systems",
+    href: "/services/appointment-automation",
     description: "Automated booking flows to reduce no-shows and fill your calendar without manual work.",
     colSpan: "sm:col-span-1 md:col-span-1",
     featured: false,
@@ -57,6 +64,7 @@ const services = [
   {
     icon: <SquaresFour size={24} />,
     title: "Pipeline Setup",
+    href: "/services/crm-automation",
     description: "Custom sales pipelines that match your business process for full deal visibility.",
     colSpan: "sm:col-span-1 md:col-span-1",
     featured: false,
@@ -64,6 +72,7 @@ const services = [
   {
     icon: <Globe size={24} />,
     title: "White Label GHL & SaaS Setup",
+    href: "/services",
     description: "Fully branded white-label GoHighLevel SaaS platforms for agencies and businesses ready to scale.",
     colSpan: "sm:col-span-2 md:col-span-2",
     featured: false,

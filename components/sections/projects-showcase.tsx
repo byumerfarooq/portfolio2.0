@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight, FirstAid, Robot, Funnel, RocketLaunch, EnvelopeSimple, GearSix } from "@phosphor-icons/react";
 import Link from "next/link";
+import { LinkPreview } from "@/components/ui/link-preview";
 import { GlowCard } from "@/components/ui/spotlight-card";
 
 const projects = [
@@ -113,7 +114,8 @@ export function ProjectsShowcase({ showHeader = true }: { showHeader?: boolean }
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.7, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
             >
-              <Link href={`/projects/${project.slug}`} className="block h-full">
+              <LinkPreview url={`https://byumerfarooq.com/projects/${project.slug}`} className="block h-full">
+                <Link href={`/projects/${project.slug}`} className="block h-full">
                 <GlowCard customSize={true} glowColor="orange" className="group flex flex-col h-full w-full p-6 sm:p-8 rounded-3xl bg-[var(--surface)] border border-[var(--border-subtle)] hover:border-[var(--accent)]/40 hover:bg-[var(--surface-elevated)] transition-all duration-300 shadow-lg">
                 {/* Header */}
                 <div className="flex items-start justify-between mb-6 relative z-10">
@@ -153,7 +155,8 @@ export function ProjectsShowcase({ showHeader = true }: { showHeader?: boolean }
                   ))}
                 </div>
                 </GlowCard>
-              </Link>
+                </Link>
+              </LinkPreview>
             </motion.div>
           ))}
         </div>

@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowUpRight, Calendar, Clock, CalendarCheck } from "lucide-react";
 import { MagneticButton } from "@/components/lightswind/magnetic-button";
+import { LinkPreview } from "@/components/ui/link-preview";
 
 export interface BlogListItem {
   id: string;
@@ -58,7 +59,8 @@ export function BlogListClient({ posts }: { posts: BlogListItem[] }) {
               transition={{ delay: index * 0.1, duration: 0.8 }}
               className="group relative border-b border-[var(--border-subtle)] pb-10 last:border-0 last:pb-0"
             >
-              <Link href={`/blog/${post.slug}`} className="block">
+              <LinkPreview url={`https://byumerfarooq.com/blog/${post.slug}`} className="block">
+                <Link href={`/blog/${post.slug}`} className="block">
                 <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
                   <div className="space-y-4">
                     {/* Metadata row */}
@@ -103,7 +105,8 @@ export function BlogListClient({ posts }: { posts: BlogListItem[] }) {
                     <ArrowUpRight size={22} className="opacity-70 group-hover:opacity-100 transition-opacity" />
                   </div>
                 </div>
-              </Link>
+                </Link>
+              </LinkPreview>
             </motion.div>
           ))}
         </div>
