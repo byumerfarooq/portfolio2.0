@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -145,6 +146,12 @@ export default function RootLayout({
             <Footer />
           </LenisProvider>
         </ThemeProvider>
+        {/* Elfsight AI Chatbot | By Umer Farooq */}
+        <Script src="https://elfsightcdn.com/platform.js" strategy="lazyOnload" />
+        <div
+          className="elfsight-app-6ebb5a00-7c39-4d22-ac1a-7a12029bb8bc"
+          data-elfsight-app-lazy
+        />
       </body>
     </html>
   );
