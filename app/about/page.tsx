@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { LinkPreview } from "@/components/ui/link-preview";
 import { AboutMinimalist } from "@/components/sections/about-minimalist";
 import { StatsBar } from "@/components/sections/stats-bar";
 import { MiniTestimonials } from "@/components/sections/mini-testimonials";
@@ -264,51 +265,61 @@ export default function AboutPage() {
                 Official Professional Profiles
               </span>
               <div className="flex flex-wrap gap-2.5">
-                <a
-                  href="https://www.linkedin.com/in/umer-ai-agents/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--surface)] border border-[var(--border-subtle)] text-xs text-white hover:border-[var(--accent)] transition-colors"
-                >
-                  <LinkedinLogo size={16} weight="fill" className="text-[#0A66C2]" />
-                  <span>LinkedIn</span>
-                </a>
-                <a
-                  href="https://github.com/byumerfarooq"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--surface)] border border-[var(--border-subtle)] text-xs text-white hover:border-[var(--accent)] transition-colors"
-                >
-                  <GithubLogo size={16} weight="fill" />
-                  <span>GitHub</span>
-                </a>
-                <a
-                  href="https://www.instagram.com/byumerfarooq"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--surface)] border border-[var(--border-subtle)] text-xs text-white hover:border-[var(--accent)] transition-colors"
-                >
-                  <InstagramLogo size={16} weight="fill" className="text-[#E4405F]" />
-                  <span>Instagram</span>
-                </a>
-                <a
-                  href="https://www.facebook.com/byumerfarooq"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--surface)] border border-[var(--border-subtle)] text-xs text-white hover:border-[var(--accent)] transition-colors"
-                >
-                  <FacebookLogo size={16} weight="fill" className="text-[#1877F2]" />
-                  <span>Facebook</span>
-                </a>
-                <a
-                  href="https://www.youtube.com/@byumerfarooq"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--surface)] border border-[var(--border-subtle)] text-xs text-white hover:border-[var(--accent)] transition-colors"
-                >
-                  <YoutubeLogo size={16} weight="fill" className="text-[#FF0000]" />
-                  <span>YouTube</span>
-                </a>
+                <LinkPreview url="https://www.linkedin.com/in/umer-ai-agents/" className="inline-block">
+                  <a
+                    href="https://www.linkedin.com/in/umer-ai-agents/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--surface)] border border-[var(--border-subtle)] text-xs text-white hover:border-[var(--accent)] transition-colors"
+                  >
+                    <LinkedinLogo size={16} weight="fill" className="text-[#0A66C2]" />
+                    <span>LinkedIn</span>
+                  </a>
+                </LinkPreview>
+                <LinkPreview url="https://github.com/byumerfarooq" className="inline-block">
+                  <a
+                    href="https://github.com/byumerfarooq"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--surface)] border border-[var(--border-subtle)] text-xs text-white hover:border-[var(--accent)] transition-colors"
+                  >
+                    <GithubLogo size={16} weight="fill" />
+                    <span>GitHub</span>
+                  </a>
+                </LinkPreview>
+                <LinkPreview url="https://www.instagram.com/byumerfarooq" className="inline-block">
+                  <a
+                    href="https://www.instagram.com/byumerfarooq"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--surface)] border border-[var(--border-subtle)] text-xs text-white hover:border-[var(--accent)] transition-colors"
+                  >
+                    <InstagramLogo size={16} weight="fill" className="text-[#E4405F]" />
+                    <span>Instagram</span>
+                  </a>
+                </LinkPreview>
+                <LinkPreview url="https://www.facebook.com/byumerfarooq" className="inline-block">
+                  <a
+                    href="https://www.facebook.com/byumerfarooq"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--surface)] border border-[var(--border-subtle)] text-xs text-white hover:border-[var(--accent)] transition-colors"
+                  >
+                    <FacebookLogo size={16} weight="fill" className="text-[#1877F2]" />
+                    <span>Facebook</span>
+                  </a>
+                </LinkPreview>
+                <LinkPreview url="https://www.youtube.com/@byumerfarooq" className="inline-block">
+                  <a
+                    href="https://www.youtube.com/@byumerfarooq"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--surface)] border border-[var(--border-subtle)] text-xs text-white hover:border-[var(--accent)] transition-colors"
+                  >
+                    <YoutubeLogo size={16} weight="fill" className="text-[#FF0000]" />
+                    <span>YouTube</span>
+                  </a>
+                </LinkPreview>
               </div>
             </div>
           </div>
