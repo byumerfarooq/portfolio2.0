@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Gear, Lightning, Funnel, Users, Envelope, Robot, CalendarCheck, SquaresFour, Globe } from "@phosphor-icons/react";
+import { Gear, Funnel, SquaresFour } from "@phosphor-icons/react";
+import { CustomIcon } from "@/components/ui/custom-icon";
 import { GlowCard } from "@/components/ui/spotlight-card";
 
 const services = [
@@ -14,7 +15,7 @@ const services = [
     featured: true,
   },
   {
-    icon: <Lightning size={24} />,
+    icon: <CustomIcon src="/icons/phosphor/Lightning.svg" size={24} />,
     title: "Workflow Automation",
     href: "/services/gohighlevel-automation",
     description: "Automating repetitive business tasks using GoHighLevel, n8n, and Zapier to save hours every day.",
@@ -30,7 +31,7 @@ const services = [
     featured: false,
   },
   {
-    icon: <Users size={24} />,
+    icon: <CustomIcon src="/icons/phosphor/Users.svg" size={24} />,
     title: "Lead Management Systems",
     href: "/services/lead-follow-up-automation",
     description: "Organized lead tracking to improve conversions and follow-up rates significantly.",
@@ -38,7 +39,7 @@ const services = [
     featured: false,
   },
   {
-    icon: <Envelope size={24} />,
+    icon: <CustomIcon src="/icons/phosphor/Envelope.svg" size={24} />,
     title: "SMS & Email Automation",
     href: "/services/lead-follow-up-automation",
     description: "Automated communication systems for client engagement, nurturing, and retention.",
@@ -46,7 +47,7 @@ const services = [
     featured: false,
   },
   {
-    icon: <Robot size={28} />,
+    icon: <CustomIcon src="/icons/phosphor/Robot.svg" size={28} />,
     title: "AI Chatbots",
     href: "/services/ai-chatbot-development",
     description: "Smart AI-powered chat systems for lead qualification and 24/7 customer support, integrated directly into your CRM.",
@@ -54,7 +55,7 @@ const services = [
     featured: true,
   },
   {
-    icon: <CalendarCheck size={24} />,
+    icon: <CustomIcon src="/icons/lucide/CalendarCheck.svg" size={24} />,
     title: "Appointment Booking Systems",
     href: "/services/appointment-automation",
     description: "Automated booking flows to reduce no-shows and fill your calendar without manual work.",
@@ -70,7 +71,7 @@ const services = [
     featured: false,
   },
   {
-    icon: <Globe size={24} />,
+    icon: <CustomIcon src="/icons/phosphor/Globe.svg" size={24} />,
     title: "White Label GHL & SaaS Setup",
     href: "/services",
     description: "Fully branded white-label GoHighLevel SaaS platforms for agencies and businesses ready to scale.",

@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { ArrowUpRight, Calendar, Clock, CalendarCheck } from "lucide-react";
+import { CustomIcon } from "@/components/ui/custom-icon";
 import { MagneticButton } from "@/components/lightswind/magnetic-button";
 import { LinkPreview } from "@/components/ui/link-preview";
 
@@ -64,16 +64,16 @@ export function BlogListClient({ posts }: { posts: BlogListItem[] }) {
                 <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
                   <div className="space-y-4">
                     {/* Metadata row */}
-                    <div className="flex items-center gap-4 text-xs font-sans">
+                    <div className="flex flex-wrap items-center gap-2.5 sm:gap-4 text-xs font-sans">
                       <span className="text-[var(--accent)] uppercase tracking-wider font-semibold bg-[var(--accent)]/10 px-3 py-1 rounded-full border border-[var(--accent)]/20">
                         {post.category}
                       </span>
                       <span className="text-[var(--ice)]/60 flex items-center gap-1">
-                        <Calendar size={12} />
+                        <CustomIcon src="/icons/lucide/Calendar.svg" size={12} />
                         {post.date}
                       </span>
                       <span className="text-[var(--ice)]/60 flex items-center gap-1">
-                        <Clock size={12} />
+                        <CustomIcon src="/icons/lucide/Clock.svg" size={12} />
                         {post.readTime}
                       </span>
                     </div>
@@ -102,7 +102,7 @@ export function BlogListClient({ posts }: { posts: BlogListItem[] }) {
 
                   {/* Arrow Indicator */}
                   <div className="w-12 h-12 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-elevated)] flex items-center justify-center shrink-0 group-hover:bg-[var(--accent)] group-hover:text-black group-hover:border-[var(--accent)] transition-all duration-300 hidden md:flex">
-                    <ArrowUpRight size={22} className="opacity-70 group-hover:opacity-100 transition-opacity" />
+                    <CustomIcon src="/icons/lucide/ArrowUpRight.svg" size={22} className="opacity-70 group-hover:opacity-100 transition-opacity" />
                   </div>
                 </div>
                 </Link>
@@ -120,7 +120,7 @@ export function BlogListClient({ posts }: { posts: BlogListItem[] }) {
           <div className="pt-2">
             <Link href="/contact">
               <MagneticButton variant="primary" size="md" className="h-12 px-8 font-bold">
-                <CalendarCheck size={18} />
+                <CustomIcon src="/icons/lucide/CalendarCheck.svg" size={18} />
                 <span>Book Complimentary Call</span>
               </MagneticButton>
             </Link>
