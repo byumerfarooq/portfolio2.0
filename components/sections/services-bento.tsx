@@ -1,13 +1,12 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Gear, Funnel, SquaresFour } from "@phosphor-icons/react";
 import { CustomIcon } from "@/components/ui/custom-icon";
 import { GlowCard } from "@/components/ui/spotlight-card";
 
 const services = [
   {
-    icon: <Gear size={28} />,
+    icon: <CustomIcon src="/icons/lucide/Gear.svg" size={28} />,
     title: "CRM Setup (GoHighLevel)",
     href: "/services/gohighlevel-crm-setup",
     description: "Complete setup of your CRM system tailored to your exact business workflow. From pipelines to automations, I build it end-to-end.",
@@ -23,7 +22,7 @@ const services = [
     featured: false,
   },
   {
-    icon: <Funnel size={24} />,
+    icon: <CustomIcon src="/icons/lucide/Funnel.svg" size={24} />,
     title: "Funnel Building",
     href: "/services",
     description: "High-converting sales funnels designed to generate and nurture leads on autopilot.",
@@ -63,7 +62,7 @@ const services = [
     featured: false,
   },
   {
-    icon: <SquaresFour size={24} />,
+    icon: <CustomIcon src="/icons/lucide/SquaresFour.svg" size={24} />,
     title: "Pipeline Setup",
     href: "/services/crm-automation",
     description: "Custom sales pipelines that match your business process for full deal visibility.",
