@@ -13,7 +13,7 @@ import {
   CheckCircle,
   GearSix,
   Quotes,
-} from "@phosphor-icons/react";
+} from "@/lib/custom-phosphor";
 
 // Count-up Animated Number Component
 function AnimatedNumber({ value, suffix, isDecimal }: { value: number; suffix: string; isDecimal?: boolean }) {

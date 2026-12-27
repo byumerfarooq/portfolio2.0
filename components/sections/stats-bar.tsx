@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { StatCard } from "@/components/ui/card-10";
-import { Layers, ShieldCheck, Cpu, CheckCircle2 } from "lucide-react";
+import { Layers, ShieldCheck, Cpu, CheckCircle2 } from "@/lib/custom-lucide";
 
 export function StatsBar() {
   return (

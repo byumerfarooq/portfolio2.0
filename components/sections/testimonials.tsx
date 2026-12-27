@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { Card, CardContent } from "@/components/ui/card";
 import { Marquee } from "@/components/ui/marquee-01-utils/marquee";
-import { Star } from "@phosphor-icons/react";
+import { Star } from "@/lib/custom-phosphor";
 
 export interface TestimonialItem {
   quote: string;

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight, FirstAid, Robot, Funnel, RocketLaunch, EnvelopeSimple, GearSix } from "@phosphor-icons/react";
+import { ArrowUpRight, FirstAid, Robot, Funnel, RocketLaunch, EnvelopeSimple, GearSix } from "@/lib/custom-phosphor";
 import Link from "next/link";
 import { LinkPreview } from "@/components/ui/link-preview";
 import { GlowCard } from "@/components/ui/spotlight-card";

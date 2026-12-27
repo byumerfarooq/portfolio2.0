@@ -18,7 +18,7 @@ import {
   Clock,
   ShieldCheck,
   Target,
-} from "@phosphor-icons/react";
+} from "@/lib/custom-phosphor";
 
 const contactLinks = [
   {

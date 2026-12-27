@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
 import { useState, useEffect } from "react";
-import { List, X, CalendarCheck } from "@phosphor-icons/react";
+import { List, X, CalendarCheck } from "@/lib/custom-phosphor";
 import { cn } from "@/lib/utils";
 import { LiquidGlassButton } from "@/components/lightswind/liquid-glass-button";
 import { MagneticButton } from "@/components/lightswind/magnetic-button";

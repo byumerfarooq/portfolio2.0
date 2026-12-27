@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Carousel_003 } from "@/components/ui/skiper-ui/skiper49";
-import { Sparkle, SlidersHorizontal, ArrowUpRight } from "@phosphor-icons/react";
+import { Sparkle, SlidersHorizontal, ArrowUpRight } from "@/lib/custom-phosphor";
 import Link from "next/link";
 
 const showcaseImages = [

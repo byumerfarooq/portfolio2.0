@@ -14,7 +14,7 @@ import {
   Cpu,
   Target,
   ShieldCheck,
-} from "lucide-react";
+} from "@/lib/custom-lucide";
 import {
   LinkedinLogo,
   GithubLogo,

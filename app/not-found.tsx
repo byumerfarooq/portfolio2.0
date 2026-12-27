@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, House, Wrench, Briefcase, CalendarCheck } from "lucide-react";
+import { ArrowLeft, House, Wrench, Briefcase, CalendarCheck } from "@/lib/custom-lucide";
 import { MagneticButton } from "@/components/lightswind/magnetic-button";
 import { LiquidGlassButton } from "@/components/lightswind/liquid-glass-button";
 

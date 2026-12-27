@@ -12,7 +12,7 @@ import {
   ShieldCheck,
   CalendarCheck,
   CheckCircle2,
-} from "lucide-react";
+} from "@/lib/custom-lucide";
 import { MagneticButton } from "@/components/lightswind/magnetic-button";
 import { LiquidGlassButton } from "@/components/lightswind/liquid-glass-button";
 

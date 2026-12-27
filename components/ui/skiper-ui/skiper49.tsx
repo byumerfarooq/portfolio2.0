@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { CaretLeft, CaretRight } from "@phosphor-icons/react";
+import { CaretLeft, CaretRight } from "@/lib/custom-phosphor";
 import React from "react";
 import Image from "next/image";
 import {

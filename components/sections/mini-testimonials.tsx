@@ -3,7 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { Star } from "@phosphor-icons/react";
+import { Star } from "@/lib/custom-phosphor";
 import { Card, CardContent } from "@/components/ui/card";
 
 const featured = [

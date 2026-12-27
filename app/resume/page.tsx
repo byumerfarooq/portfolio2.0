@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Download, Calendar, FileText, CheckCircle2, Zap } from "lucide-react";
+import { Download, Calendar, FileText, CheckCircle2, Zap } from "@/lib/custom-lucide";
 import { MagneticButton } from "@/components/lightswind/magnetic-button";
 import { LiquidGlassButton } from "@/components/lightswind/liquid-glass-button";
 import Link from "next/link";

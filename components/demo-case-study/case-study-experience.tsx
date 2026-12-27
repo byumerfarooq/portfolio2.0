@@ -13,7 +13,7 @@ import {
   Lightning,
   ShieldCheck,
   X,
-} from "@phosphor-icons/react";
+} from "@/lib/custom-phosphor";
 import { MagneticButton } from "@/components/lightswind/magnetic-button";
 import {
   CASE_STUDIES,

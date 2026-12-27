@@ -20,7 +20,7 @@ export interface BlogListItem {
 export function BlogListClient({ posts }: { posts: BlogListItem[] }) {
   return (
     <div className="pt-24 sm:pt-32 pb-20 sm:pb-32 min-h-[100dvh] bg-[var(--background)]">
-      <div className="max-w-5xl mx-auto px-5 sm:px-6">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6">
         {/* Header */}
         <div className="text-center mb-12 md:mb-20">
           <motion.p
@@ -50,21 +50,20 @@ export function BlogListClient({ posts }: { posts: BlogListItem[] }) {
         </div>
 
         {/* Blog Post List */}
-        <div className="grid grid-cols-1 gap-10 max-w-3xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {posts.map((post, index) => (
             <motion.div
               key={post.slug}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1, duration: 0.8 }}
-              className="group relative border-b border-[var(--border-subtle)] pb-10 last:border-0 last:pb-0"
+              className="group relative rounded-3xl border border-[var(--border-subtle)] bg-[var(--surface)]/40 p-6 hover:border-[var(--accent)]/40 transition-colors flex flex-col justify-between h-full"
             >
-              <LinkPreview url={`https://byumerfarooq.com/blog/${post.slug}`} className="block">
-                <Link href={`/blog/${post.slug}`} className="block">
-                <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
+              <LinkPreview url={`https://byumerfarooq.com/blog/${post.slug}`} className="block h-full">
+                <Link href={`/blog/${post.slug}`} className="flex flex-col justify-between h-full gap-6">
                   <div className="space-y-4">
                     {/* Metadata row */}
-                    <div className="flex flex-wrap items-center gap-2.5 sm:gap-4 text-xs font-sans">
+                    <div className="flex flex-wrap items-center gap-2.5 text-xs font-sans">
                       <span className="text-[var(--accent)] uppercase tracking-wider font-semibold bg-[var(--accent)]/10 px-3 py-1 rounded-full border border-[var(--accent)]/20">
                         {post.category}
                       </span>
@@ -80,31 +79,33 @@ export function BlogListClient({ posts }: { posts: BlogListItem[] }) {
 
                     {/* Featured Image */}
                     {post.featuredImage && (
-                      <div className="mb-4 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)]">
+                      <div className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)]">
                         <img
                           src={post.featuredImage}
                           alt={post.title}
-                          className="w-full h-52 sm:h-64 object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                          className="w-full h-48 object-cover group-hover:scale-[1.02] transition-transform duration-500"
                         />
                       </div>
                     )}
 
                     {/* Title */}
-                    <h2 className="text-2xl md:text-3xl font-heading font-semibold text-white group-hover:text-[var(--accent)] transition-colors leading-snug">
+                    <h2 className="text-xl sm:text-2xl font-heading font-semibold text-white group-hover:text-[var(--accent)] transition-colors leading-snug">
                       {post.title}
                     </h2>
 
                     {/* Excerpt */}
-                    <p className="text-[var(--ice)]/80 font-sans text-sm md:text-base leading-relaxed">
+                    <p className="text-[var(--ice)]/80 font-sans text-sm leading-relaxed line-clamp-3">
                       {post.excerpt}
                     </p>
                   </div>
 
                   {/* Arrow Indicator */}
-                  <div className="w-12 h-12 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-elevated)] flex items-center justify-center shrink-0 group-hover:bg-[var(--accent)] group-hover:text-black group-hover:border-[var(--accent)] transition-all duration-300 hidden md:flex">
-                    <CustomIcon src="/icons/lucide/ArrowUpRight.svg" size={22} className="opacity-70 group-hover:opacity-100 transition-opacity" />
+                  <div className="flex items-center justify-between pt-4 border-t border-[var(--border-subtle)]/60 text-xs font-sans font-semibold text-[var(--accent)]">
+                    <span>Read Article</span>
+                    <div className="w-9 h-9 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-elevated)] flex items-center justify-center shrink-0 group-hover:bg-[var(--accent)] group-hover:text-black group-hover:border-[var(--accent)] transition-all duration-300">
+                      <CustomIcon src="/icons/lucide/ArrowUpRight.svg" size={18} className="opacity-70 group-hover:opacity-100 transition-opacity" />
+                    </div>
                   </div>
-                </div>
                 </Link>
               </LinkPreview>
             </motion.div>

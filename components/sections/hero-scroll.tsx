@@ -7,7 +7,7 @@ import { MagneticButton } from "@/components/lightswind/magnetic-button";
 import { LiquidGlassButton } from "@/components/lightswind/liquid-glass-button";
 import HeroShutterText from "@/components/ui/hero-shutter-text";
 import { DotGrid } from "@/components/ui/DotGrid";
-import { ArrowRight, CalendarCheck, CheckCircle, SpeakerHigh, SpeakerSimpleSlash } from "@phosphor-icons/react";
+import { ArrowRight, CalendarCheck, CheckCircle, SpeakerHigh, SpeakerSimpleSlash } from "@/lib/custom-phosphor";
 import { SlantedGlassMarquee } from "@/components/ui/slanted-glass-marquee";
 import { TOOLS_DATA } from "@/lib/marquee-tools";
 

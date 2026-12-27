@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown, HelpCircle, Calendar, MessageSquare } from "lucide-react";
+import { ChevronDown, HelpCircle, Calendar, MessageSquare } from "@/lib/custom-lucide";
 import Link from "next/link";
 import { LiquidGlassButton } from "@/components/lightswind/liquid-glass-button";
 import { MagneticButton } from "@/components/lightswind/magnetic-button";

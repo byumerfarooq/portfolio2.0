@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { LinkedinLogo, InstagramLogo, FacebookLogo, YoutubeLogo, WhatsappLogo, Envelope, MapPin, GithubLogo } from "@phosphor-icons/react";
+import { LinkedinLogo, InstagramLogo, FacebookLogo, YoutubeLogo, WhatsappLogo, Envelope, MapPin, GithubLogo } from "@/lib/custom-phosphor";
 import { LinkPreview } from "@/components/ui/link-preview";
 import { TextHoverEffect, FooterBackgroundGradient } from "@/components/ui/hover-footer";
 

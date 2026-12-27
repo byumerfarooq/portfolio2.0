@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { MagneticButton } from "@/components/lightswind/magnetic-button";
 import { LiquidGlassButton } from "@/components/lightswind/liquid-glass-button";
 import Link from "next/link";
-import { CalendarCheck, ArrowRight } from "@phosphor-icons/react";
+import { CalendarCheck, ArrowRight } from "@/lib/custom-phosphor";
 
 export function ContactCTA() {
   return (

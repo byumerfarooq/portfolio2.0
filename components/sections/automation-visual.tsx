@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CheckCircle } from "@phosphor-icons/react";
+import { ArrowRight, CheckCircle } from "@/lib/custom-phosphor";
 
 const benefits = [
   "Instant lead follow-up under 2 minutes (automated)",

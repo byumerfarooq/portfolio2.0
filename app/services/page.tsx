@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ServicesBento } from "@/components/sections/services-bento";
 import { MiniTestimonials } from "@/components/sections/mini-testimonials";
 import { SERVICES_DATA } from "@/lib/services-data";
-import { ArrowRight, Sparkles, CheckCircle2 } from "lucide-react";
+import { ArrowRight, Sparkles, CheckCircle2 } from "@/lib/custom-lucide";
 
 export const metadata: Metadata = {
   title: "CRM & Workflow Automation Services | Muhammad Umer Farooq",
