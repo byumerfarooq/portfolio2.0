@@ -3,7 +3,7 @@ import { SERVICES_DATA } from "@/lib/services-data";
 import { INDUSTRIES_DATA } from "@/lib/industries-data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://byumerfarooq.com";
+  const baseUrl = "https://www.byumerfarooq.com";
   const lastModified = new Date();
 
   const coreRoutes = [

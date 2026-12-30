@@ -13,6 +13,6 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
       },
     ],
-    sitemap: "https://byumerfarooq.com/sitemap.xml",
+    sitemap: "https://www.byumerfarooq.com/sitemap.xml",
   };
 }
